@@ -15,5 +15,18 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
+// Turbulence decoupled ANK (ANK.turbDecoupledIters > 0): the turbulence variables are updated by the
+// turbulence model's own implicit solve with the flow frozen, using this linear solver
+solvers
+{
+    "(nuTilda|k|omega)"
+    {
+        solver                         smoothSolver;
+        smoother                       GaussSeidel;
+        relTol                         0.1;
+        tolerance                      0;
+        nSweeps                        1;
+    }
+}
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
