@@ -1,13 +1,30 @@
-FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+/*--------------------------------*- C++ -*---------------------------------*\
+| ========                 |                                                 |
+| \      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \    /   O peration     | Version:  v2506                                 |
+|   \  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \/     M anipulation  |                                                 |
+\*--------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application snappyHexMeshPlus;
-startFrom startTime;
-startTime 0;
-stopAt endTime;
-endTime 1;
-deltaT 1;
-writeControl timeStep;
-writeInterval 1;
-writeFormat ascii;
-writePrecision 16;
-writeCompression off;
+application         snappyHexMeshPlus;
+startFrom           startTime;
+startTime           0;
+stopAt              endTime;
+endTime             1;
+deltaT              1;
+writeControl        timeStep;
+writeInterval       1;
+writeFormat         ascii;
+writePrecision      16;
+writeCompression    off;
+
+// ************************************************************************* //
