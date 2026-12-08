@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class dictionary; object decomposeParDict; }
+
+numberOfSubdomains 4;
+method scotch;
+constraints
+{
+    periodicNeighbours { type preservePatches; patches (cyc1 cyc2); }
+}

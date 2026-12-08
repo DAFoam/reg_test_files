@@ -1,0 +1,113 @@
+FoamFile { version 2.0; format ascii; class dictionary; object snappyHexMeshDict; }
+
+castellatedMesh true;
+snap true;
+addLayers true;
+
+shaft
+{
+    origin (0 0 0);
+    axis (1 0 0);
+    referenceDirection (0 1 0);
+    startAngle 0;
+    endAngle 180;
+}
+farField
+{
+    $shaft;
+    shape cylinderSegment;
+    axialMin -0.6;
+    axialMax 0.6;
+    radius 1;
+    segments 32;
+}
+cyclicSector { $shaft; patches (cyc1 cyc2); }
+
+geometry
+{
+    sectorPhysical.stl
+    {
+        type triSurfaceMesh;
+        name tunnel;
+        regions { inlet { name inlet; } outlet { name outlet; } outer { name outer; } }
+    }
+    // Touch only the positive-y cut, away from the outer-wall layers.
+    oneSide { type searchableBox; min (-0.22 0.30 -0.02); max (0.22 0.70 0.14); }
+}
+castellatedMeshControls
+{
+    features ();
+    refinementSurfaces
+    {
+        tunnel
+        {
+            level (0 0);
+            patchInfo { type patch; }
+            regions { outer { level (1 1); patchInfo { type wall; } } }
+        }
+    }
+    refinementRegions { oneSide { mode inside; levels ((1 2)); } }
+    locationInMesh (0.04 0.34 0.26);
+    maxLocalCells 20000;
+    maxGlobalCells 40000;
+    minRefinementCells 0;
+    nCellsBetweenLevels 1;
+    resolveFeatureAngle 30;
+    allowFreeStandingZoneFaces true;
+}
+snapControls
+{
+    nSolveIter 15;
+    nSmoothPatch 3;
+    tolerance 2;
+    nRelaxIter 3;
+    nFeatureSnapIter 5;
+    implicitFeatureSnap true;
+    explicitFeatureSnap false;
+    multiRegionFeatureSnap true;
+}
+addLayersControls
+{
+    layers { outer { nSurfaceLayers 1; } }
+    relativeSizes true;
+    expansionRatio 1;
+    finalLayerThickness 0.8;
+    minThickness 0.1;
+    nGrow 0;
+    featureAngle 180;
+    nRelaxIter 3;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 5;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 10;
+}
+meshQualityControls
+{
+    maxNonOrtho 70;
+    maxBoundarySkewness 4;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minFlatness 0.5;
+    minVol 1e-18;
+    minTetQuality -1e30;
+    minArea -1;
+    minTwist 0.01;
+    minDeterminant 0.01;
+    minFaceWeight 0.03;
+    minVolRatio 0.01;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+}
+prismSubdivision
+{
+    targetLayers 4;
+    growthRatio 1.2;
+    gapRepair false;
+}
+debug 0;
+mergeTolerance 1e-6;
