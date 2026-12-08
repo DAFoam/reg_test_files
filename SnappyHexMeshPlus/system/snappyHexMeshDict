@@ -31,6 +31,8 @@ geometry
         name tunnel;
         regions { inlet { name inlet; } outlet { name outlet; } outer { name outer; } }
     }
+    // Fully enclosed obstacle, clear of both periodic cuts.
+    obstacle { type searchableSphere; centre (0 0 0.52); radius 0.22; }
     // Touch only the positive-y cut, away from the outer-wall layers.
     oneSide { type searchableBox; min (-0.22 0.30 -0.02); max (0.22 0.70 0.14); }
 }
@@ -39,6 +41,7 @@ castellatedMeshControls
     features ();
     refinementSurfaces
     {
+        obstacle { level (2 2); patchInfo { type wall; } }
         tunnel
         {
             level (0 0);
@@ -68,7 +71,7 @@ snapControls
 }
 addLayersControls
 {
-    layers { outer { nSurfaceLayers 1; } }
+    layers { outer { nSurfaceLayers 1; } obstacle { nSurfaceLayers 1; } }
     relativeSizes true;
     expansionRatio 1;
     finalLayerThickness 0.8;
