@@ -1,0 +1,29 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class pointVectorField;
+    object pointDisplacement;
+}
+
+dimensions [0 1 0 0 0 0 0];
+internalField uniform (0 0 0);
+
+boundaryField
+{
+    // 0.1 mm heave at 500 Hz, with a stationary far field.
+    wing
+    {
+        type oscillatingDisplacement;
+        amplitude (0 0.0001 0);
+        omega 3141.592653589793;
+        value uniform (0 0 0);
+    }
+    inout
+    {
+        type fixedValue;
+        value uniform (0 0 0);
+    }
+    symmetry1 { type symmetry; }
+    symmetry2 { type symmetry; }
+}
