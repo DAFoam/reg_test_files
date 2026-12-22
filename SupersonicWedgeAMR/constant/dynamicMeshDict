@@ -1,0 +1,22 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object dynamicMeshDict;
+}
+dynamicFvMesh dynamicRefineFvMesh;
+dynamicRefineFvMeshCoeffs
+{
+    // Adapt on the pressure switch every five iterations or physical steps.
+    refineInterval 5;
+    field jstSensor;
+    lowerRefineLevel 0.012;
+    upperRefineLevel 1.01;
+    unrefineLevel -1;
+    nBufferLayers 2;
+    maxRefinement 1;
+    maxCells 1000;
+    correctFluxes ((phi none) (phiEp none) (amaxSf none) (sensor none));
+    dumpLevel true;
+}

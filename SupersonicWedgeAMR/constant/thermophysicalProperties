@@ -1,0 +1,24 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object thermophysicalProperties;
+}
+thermoType
+{
+    type hePsiThermo;
+    mixture pureMixture;
+    transport const;
+    thermo hConst;
+    equationOfState perfectGas;
+    specie specie;
+    energy sensibleInternalEnergy;
+}
+mixture
+{
+    specie { molWeight 28.97025302439; }
+    thermodynamics { Cp 1004.5; Hf 0; }
+    // Small positive viscosity keeps the SA viscosity ratio defined.
+    transport { mu 1e-7; Pr 0.72; }
+}

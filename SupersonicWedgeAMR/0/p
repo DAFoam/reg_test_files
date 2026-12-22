@@ -1,0 +1,16 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object p;
+}
+dimensions [1 -1 -2 0 0 0 0];
+internalField uniform 101352.932207;
+boundaryField
+{
+    inlet  { type fixedValue; value $internalField; }
+    outlet { type zeroGradient; }
+    walls  { type zeroGradient; }
+    span   { type symmetry; }
+}

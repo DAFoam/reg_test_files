@@ -1,0 +1,16 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object turbulenceProperties;
+}
+simulationType RAS;
+RAS
+{
+    RASModel SpalartAllmaras;
+    turbulence off;
+    printCoeffs off;
+    nuTildaMin 0;
+    Prt 0.9;
+}
