@@ -1,0 +1,10 @@
+FoamFile { version 2.0; format ascii; class dictionary; object MRFProperties; }
+MRF
+{
+    active true;
+    cellZone rotor;
+    nonRotatingPatches (inlet rotorOut per1R per2R shroudR);
+    axis (0 0 1);
+    origin (0 0 0);
+    omega -500;
+}

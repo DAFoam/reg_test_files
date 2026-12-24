@@ -1,0 +1,21 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      decomposeParDict;
+}
+
+numberOfSubdomains 4;
+method scotch;
+
+// Keep paired cyclic faces on the same processor for each blade row.
+constraints
+{
+    preservePatches
+    {
+        type    preservePatches;
+        patches (per1R per2R per1S per2S);
+    }
+}

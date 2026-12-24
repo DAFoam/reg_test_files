@@ -1,0 +1,104 @@
+FoamFile { version 2.0; format ascii; class polyBoundaryMesh; object boundary; }
+14
+(
+    per1R
+    {
+        type                cyclic;
+        neighbourPatch      per2R;
+        transform           rotational;
+        rotationAxis        (0 0 1);
+        rotationCentre      (0 0 0);
+        nFaces              70;
+        startFace           3722;
+    }
+    per2R
+    {
+        type                cyclic;
+        neighbourPatch      per1R;
+        transform           rotational;
+        rotationAxis        (0 0 1);
+        rotationCentre      (0 0 0);
+        nFaces              70;
+        startFace           3792;
+    }
+    inlet
+    {
+        type                patch;
+        nFaces              50;
+        startFace           3862;
+    }
+    rotorOut
+    {
+        type                patch;
+        nFaces              55;
+        startFace           3912;
+    }
+    shroudR
+    {
+        type                wall;
+        nFaces              144;
+        startFace           3967;
+    }
+    hubR
+    {
+        type                wall;
+        nFaces              144;
+        startFace           4111;
+    }
+    bladeR
+    {
+        type                wall;
+        nFaces              65;
+        startFace           4255;
+    }
+    per1S
+    {
+        type                cyclic;
+        neighbourPatch      per2S;
+        transform           rotational;
+        rotationAxis        (0 0 1);
+        rotationCentre      (0 0 0);
+        nFaces              70;
+        startFace           4320;
+    }
+    per2S
+    {
+        type                cyclic;
+        neighbourPatch      per1S;
+        transform           rotational;
+        rotationAxis        (0 0 1);
+        rotationCentre      (0 0 0);
+        nFaces              70;
+        startFace           4390;
+    }
+    outlet
+    {
+        type                patch;
+        nFaces              50;
+        startFace           4460;
+    }
+    statorIn
+    {
+        type                patch;
+        nFaces              55;
+        startFace           4510;
+    }
+    shroudS
+    {
+        type                wall;
+        nFaces              144;
+        startFace           4565;
+    }
+    hubS
+    {
+        type                wall;
+        nFaces              144;
+        startFace           4709;
+    }
+    bladeS
+    {
+        type                wall;
+        nFaces              65;
+        startFace           4853;
+    }
+)

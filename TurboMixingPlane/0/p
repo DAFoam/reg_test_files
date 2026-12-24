@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  plus                                  |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 101000.0;
+
+boundaryField
+{
+    "per[12][RS]"
+    {
+        type                cyclic;
+    }
+    "(blade|hub|shroud)[RS]"
+    {
+        type                zeroGradient;
+    }
+    inlet
+    {
+        type                totalPressureDF;
+        p0                  uniform 101000;
+        value               uniform 101000;
+    }
+    rotorOut
+    {
+        type                turboMixingPlane;
+        axis                (0 0 1);
+        origin              (0 0 0);
+        nBands              3;
+        value               $internalField;
+        neighbourPatch      statorIn;
+    }
+    statorIn
+    {
+        type                zeroGradient;
+    }
+    outlet
+    {
+        type                fixedValue;
+        value               uniform 99000;
+    }
+}
