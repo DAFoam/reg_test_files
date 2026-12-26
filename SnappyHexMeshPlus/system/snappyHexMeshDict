@@ -14,17 +14,26 @@ FoamFile
     object      snappyHexMeshDict;
 }
 
-castellatedMesh true;
-snap            true;
-addLayers       true;
-mergePatchFaces false;
+// How to set up snappyHexMeshPlus. Everything except wallLayers and
+// thinEdgeCapture is the same as in snappyHexMesh. Options marked "case" depend
+// on your geometry. The others usually stay as they are.
+//
+// Cell size at level n = background cell size / 2^n. The background cells come
+// from blockMeshDict and must be cubes. Here they are 0.5 m, so level 3 gives
+// 0.0625 m. To coarsen or refine the whole mesh, change the background cells.
+
+castellatedMesh true;   // refine the background mesh around the surface
+snap            true;   // move the wall points to the surface
+addLayers       true;   // grow the prism layers set in wallLayers
+mergePatchFaces false;  // must be false with wallLayers
 
 geometry
 {
+    // case: one entry per surface file in constant/triSurface
     wing.stl
     {
         type            triSurfaceMesh;
-        name            wing;
+        name            wing;   // name of the wall patch in the mesh
     }
 }
 
@@ -33,26 +42,31 @@ castellatedMeshControls
     features
     (
         {
-            file        "wing.eMesh";
-            level       4;
+            file        "wing.eMesh";   // case: from surfaceFeatureExtract
+            level       4;              // case: level of the sharp edges
         }
     );
     refinementSurfaces
     {
         wing
         {
+            // case: level of the wall cells (minimum, maximum)
             level           (3 3);
+            // case: refine curved surfaces, such as a leading edge. The first
+            // number is the cells per radius of curvature, the third is the
+            // highest level. Keep the other two.
             curvatureLevel  (10 0 5 -1);
         }
     }
     refinementRegions
     {
     }
+    // case: any point in the fluid that is not on a cell face
     locationInMesh              (3.01 3.02 3.03);
-    maxLocalCells               1000000;
-    maxGlobalCells              2000000;
+    maxLocalCells               1000000;  // case: per core, before the layers
+    maxGlobalCells              2000000;  // case: in total, before the layers
     minRefinementCells          0;
-    nCellsBetweenLevels         3;
+    nCellsBetweenLevels         3;        // higher: smoother size changes
     resolveFeatureAngle         30;
     planarAngle                 30;
     allowFreeStandingZoneFaces  true;
@@ -70,6 +84,8 @@ snapControls
     multiRegionFeatureSnap  true;
 }
 
+// Used while refining. The prism layers have their own fixed targets: angle 80,
+// skewness 4, volume ratio 100 and no inverted cells.
 meshQualityControls
 {
     maxNonOrtho         70;
@@ -89,25 +105,34 @@ meshQualityControls
     errorReduction      0.75;
 }
 
-// The first layer thickness is left out, so it is calculated.
+// Prism layers on all walls. Give two of the first three options. The third is
+// calculated so that the last layer fits the largest wall cells. If all three
+// are given, they are used as they are. Small wall cells get thinner layers.
 wallLayers
 {
-    layers              8;
-    growthRatio         1.3;
-    snapTolerance       1e-3;
-    maxFoldAngle        30;
-    cellRings           10;
-    iterations          150;
-    repairPasses        2;
+    // firstLayerThickness 0.008;  // case: height of the first layer [m], from y+
+    layers              8;      // case: number of layers on every wall face
+    growthRatio         1.3;    // case: largest growth from layer to layer
+    repairPasses        2;      // most times to repair the bad faces and cut the
+                                // layers again; 0: none; default 3
+    iterations          150;    // optimiser steps; more: better cells, slower;
+                                // default 300
+    cellRings           10;     // rows of cells outside the layers that may move
+                                // to make room; default 6
+    maxFoldAngle        30;     // split wall faces folded more than this [deg]
+    snapTolerance       1e-3;   // count wall points farther from the surface than
+                                // this in the log, relative to the cell size
 }
 
-// Finds the blunt trailing edge and refines around it.
+// Optional. Finds thin edges, such as blunt trailing edges, and refines them.
 thinEdgeCapture
 {
-    featureAngle        60;
-    capCells            2;
-    minAspectRatio      50;
-    maxLevel            7;
+    maxLevel            7;      // case: highest level for thin edges; default 14.
+                                // Each edge gets the level that its width needs.
+    capCells            2;      // cells wanted across the edge
+    minAspectRatio      50;     // an edge is thin if its length is at least this
+                                // many times its width
+    featureAngle        60;     // sharp edges that bound the thin face [deg]
 }
 
 debug           0;
