@@ -65,6 +65,7 @@ castellatedMeshControls
     locationInMesh              (3.01 3.02 3.03);
     maxLocalCells               1000000;  // case: per core, before the layers
     maxGlobalCells              2000000;  // case: in total, before the layers
+    maxLoadUnbalance            0.10;      // redistribute the cells only above this imbalance; 0 is very slow
     minRefinementCells          0;
     nCellsBetweenLevels         3;        // higher: smoother size changes
     resolveFeatureAngle         30;
@@ -115,6 +116,10 @@ wallLayers
     growthRatio         1.3;    // case: largest growth from layer to layer
     repairPasses        2;      // most times to repair the bad faces and cut the
                                 // layers again; 0: none; default 3
+    repairMaxNonOrtho   80;     // repair faces above this angle [deg]; default 80
+    repairMaxSkewness   6;      // repair faces above this skewness; default 6
+    repairMaxVolRatio   100;    // repair faces above this volume ratio of the two
+                                // cells; default 100
     iterations          150;    // optimiser steps; more: better cells, slower;
                                 // default 300
     cellRings           10;     // rows of cells outside the layers that may move
@@ -132,7 +137,7 @@ thinEdgeCapture
     capCells            2;      // cells wanted across the edge
     minAspectRatio      50;     // an edge is thin if its length is at least this
                                 // many times its width
-    featureAngle        60;     // sharp edges that bound the thin face [deg]
+    featureAngle        45;     // sharp edges that bound the thin face [deg]
 }
 
 debug           0;
