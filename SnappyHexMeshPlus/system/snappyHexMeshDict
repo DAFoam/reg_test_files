@@ -37,6 +37,18 @@ geometry
     }
 }
 
+// Optional. Cut the box from blockMeshDict to a round far field. No STL is needed.
+// Remove this section to use the box itself.
+farField
+{
+    shape   sphere;     // sphere or cylinder. Only the part inside the box remains:
+                        // here half, as the box ends at the symmetry plane y = 0.
+    center  (0 0 0);    // must be on the symmetry plane, if there is one
+    radius  3.3;        // the other sides of the box must be at least one cell
+                        // farther away. The wing must fit inside.
+    patch   outer;      // name of the curved patch; default outer
+}
+
 castellatedMeshControls
 {
     features
@@ -62,7 +74,7 @@ castellatedMeshControls
     {
     }
     // case: any point in the fluid that is not on a cell face
-    locationInMesh              (3.01 3.02 3.03);
+    locationInMesh              (1.51 1.52 1.53);
     maxLocalCells               1000000;  // case: per core, before the layers
     maxGlobalCells              2000000;  // case: in total, before the layers
     maxLoadUnbalance            0.10;      // redistribute the cells only above this imbalance; 0 is very slow
