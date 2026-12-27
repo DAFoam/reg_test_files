@@ -1,0 +1,20 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object p;
+}
+
+dimensions [1 -1 -2 0 0 0 0];
+
+internalField uniform 25000.0;
+
+boundaryField
+{
+    insulated { type zeroGradient; }
+    cold      { type zeroGradient; }
+    left      { type cyclic; }
+    right     { type cyclic; }
+    sides     { type symmetry; }
+}
