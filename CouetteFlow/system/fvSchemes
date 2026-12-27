@@ -1,0 +1,56 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object fvSchemes;
+}
+
+ddtSchemes
+{
+    default steadyState;
+}
+
+gradSchemes
+{
+    default Gauss linear;
+}
+
+divSchemes
+{
+    default Gauss linear;
+    div(phi,U) Gauss upwind;
+    div(phi,nuTilda) Gauss upwind;
+    div(phi,e) Gauss upwind;
+    div(phi,Ekp) Gauss upwind;
+    div(phi,h) Gauss upwind;
+    div(phi,K) Gauss upwind;
+    div(phid,p) Gauss upwind;
+    div(pc) Gauss upwind;
+}
+
+laplacianSchemes
+{
+    default Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default linear;
+}
+
+snGradSchemes
+{
+    default corrected;
+}
+
+fluxRequired
+{
+    default no;
+    p;
+}
+
+wallDist
+{
+    method meshWave;
+}

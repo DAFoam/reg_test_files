@@ -1,0 +1,43 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object fvSolution;
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    pRefCell 0;
+    pRefValue 25000;
+}
+
+solvers
+{
+    "(p|U|nuTilda|e|h).*"
+    {
+        solver smoothSolver;
+        smoother symGaussSeidel;
+        tolerance 1e-14;
+        relTol 0.001;
+        maxIter 80;
+    }
+}
+
+relaxationFactors
+{
+    fields
+    {
+        p 0.7;
+        rho 1;
+    }
+    equations
+    {
+        U 0.85;
+        nuTilda 0.8;
+        e 1;
+        h 1;
+        p 1;
+    }
+}

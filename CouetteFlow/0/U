@@ -1,0 +1,55 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volVectorField;
+    object U;
+}
+
+dimensions [0 1 -1 0 0 0 0];
+
+internalField nonuniform List<vector>
+32
+(
+    (13.125 0 0)
+    (13.125 0 0)
+    (13.125 0 0)
+    (13.125 0 0)
+    (39.375 0 0)
+    (39.375 0 0)
+    (39.375 0 0)
+    (39.375 0 0)
+    (65.625 0 0)
+    (65.625 0 0)
+    (65.625 0 0)
+    (65.625 0 0)
+    (91.875 0 0)
+    (91.875 0 0)
+    (91.875 0 0)
+    (91.875 0 0)
+    (118.125 0 0)
+    (118.125 0 0)
+    (118.125 0 0)
+    (118.125 0 0)
+    (144.375 0 0)
+    (144.375 0 0)
+    (144.375 0 0)
+    (144.375 0 0)
+    (170.625 0 0)
+    (170.625 0 0)
+    (170.625 0 0)
+    (170.625 0 0)
+    (196.875 0 0)
+    (196.875 0 0)
+    (196.875 0 0)
+    (196.875 0 0)
+);
+
+boundaryField
+{
+    insulated { type fixedValue; value uniform (0 0 0); }
+    cold      { type fixedValue; value uniform (230.0 0 0); }
+    left      { type cyclic; }
+    right     { type cyclic; }
+    sides     { type symmetry; }
+}
