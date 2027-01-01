@@ -1,0 +1,25 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object dynamicMeshDict;
+}
+
+// Rigid motion: pitch by 1 deg about the quarter chord and plunge by 1 mm.
+dynamicFvMesh dynamicMotionSolverFvMesh;
+motionSolver solidBody;
+solidBodyMotionFunction multiMotion;
+pitch
+{
+    solidBodyMotionFunction oscillatingRotatingMotion;
+    origin (0.25 0 0);
+    amplitude (0 0 1);
+    omega 3141.592653589793;
+}
+plunge
+{
+    solidBodyMotionFunction oscillatingLinearMotion;
+    amplitude (0 0.001 0);
+    omega 6283.185307179586;
+}
